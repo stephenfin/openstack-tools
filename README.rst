@@ -31,3 +31,21 @@ Usage:
 
     # Increase parallelism; enable debug logging
     uv run add-python-next-jobs.py ~/Development/openstack --org oslo --workers 8 -v
+
+update-python-versions.py
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Bulk-updates Python version metadata across OpenStack project repos. For each
+selected repo it updates ``requires-python``, version classifiers,
+``[tool.ruff]`` target-version, ``[tool.mypy]`` python_version, and ``pyXY``
+references in Zuul config files.
+
+Usage:
+
+.. code-block:: shell
+
+    # Bump minimum to 3.11, maximum to 3.14 for oslo repos
+    uv run update-python-versions.py ~/Development/openstack --org oslo --minimum 3.11 --maximum 3.14
+
+    # Specific deliverables
+    uv run update-python-versions.py ~/Development/openstack --deliverable nova glance --minimum 3.12 --maximum 3.14
